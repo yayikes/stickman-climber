@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stickman Platform Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div class="game-header">
+            <h1>Stickman Adventure</h1>
+            <div class="game-stats">
+                <div class="stat">
+                    <span class="stat-label">Score:</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Lives:</span>
+                    <span id="lives">3</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-area">
+            <canvas id="gameCanvas" width="800" height="400"></canvas>
+            
+            <!-- Game State Overlays -->
+            <div id="startScreen" class="game-overlay">
+                <div class="overlay-content">
+                    <h2>Welcome to Stickman Adventure!</h2>
+                    <p>Use arrow keys or WASD to move, SPACE to jump.<br>
+                       Avoid red obstacles and reach the green goal!</p>
+                    <button class="btn btn--primary" onclick="startGame()">Start Game</button>
+                </div>
+            </div>
+
+            <div id="gameOverScreen" class="game-overlay hidden">
+                <div class="overlay-content">
+                    <h2>Game Over!</h2>
+                    <p>You ran out of lives. Try again!</p>
+                    <div class="final-score">Final Score: <span id="finalScore">0</span></div>
+                    <button class="btn btn--primary" onclick="restartGame()">Play Again</button>
+                </div>
+            </div>
+
+            <div id="victoryScreen" class="game-overlay hidden">
+                <div class="overlay-content">
+                    <h2>Victory!</h2>
+                    <p>Congratulations! You reached the goal!</p>
+                    <div class="final-score">Final Score: <span id="victoryScore">0</span></div>
+                    <button class="btn btn--primary" onclick="restartGame()">Play Again</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-controls">
+            <div class="controls-info">
+                <h3>Controls:</h3>
+                <div class="control-list">
+                    <div class="control-item">
+                        <span class="key">←→</span> Move Left/Right
+                    </div>
+                    <div class="control-item">
+                        <span class="key">SPACE</span> Jump
+                    </div>
+                    <div class="control-item">
+                        <span class="key">WASD</span> Alternative controls
+                    </div>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn--secondary" onclick="pauseGame()" id="pauseBtn">Pause</button>
+                <button class="btn btn--secondary" onclick="restartGame()">Restart</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
